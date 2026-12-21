@@ -141,3 +141,14 @@ The companion core should be usable independently before the complete digital re
 - A rules engine should be data-driven and book-specific. It must distinguish permanent base statistics, derived discipline/Lore-circle bonuses, temporary effects and current resources.
 - When a player changes book or imports a character, validate the character against that book's rules. Do not silently remove or rewrite existing choices; surface conflicts and ask the player how to resolve them.
 - Where a rule has not yet been verified, leave the action manual and identify the uncertainty rather than guessing.
+
+
+## Guided adventure setup
+
+- The Library must provide a clear Start / Continue flow.
+- New characters start only at verified series entry points (Books 1, 6 and 13) until other fresh-start rules are explicitly modelled.
+- A continuing adventure is unlocked only when the immediately preceding book is recorded as completed. Completion is a deliberate player action, not inferred by the app.
+- Starting statistics, disciplines, weapon specialisations, starting equipment and Gold Crowns are generated or selected according to the chosen book's source rules.
+- Series transitions must award exactly the next progression choices, including the final Kai discipline at Book 6 and final Magnakai discipline at Book 13.
+- The app must preserve the previous character's state on continuation and must not silently overwrite carried equipment. Any weapon-loadout conflict must remain visible for player resolution.
+- The current character sheet should show Kai, Magnakai and Grand Master progression separately, including weapon specialisations.
