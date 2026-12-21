@@ -17,7 +17,7 @@ The fourth supplied archive, `newOrder.zip`, contains Books 21–25. These are r
 All 20 in-scope books have numbered section files. Books 1–4 and 6–20 contain 350 sections each; Book 5 contains 400 sections. Internal section links were checked against the section files in the same book:
 
 - 20/20 books have a complete numbered section range.
-- 11,? internal links were checked across the 20 books; all resolved to an existing section.
+- 11,211 internal links were checked across the 20 books; all resolved to an existing section.
 - No broken internal section destinations were found in this pass.
 
 Per-book section-link counts are: Book 1 563; 2 582; 3 605; 4 576; 5 688; 6 590; 7 642; 8 573; 9 566; 10 535; 11 533; 12 516; 13 530; 14 538; 15 498; 16 526; 17 554; 18 496; 19 532; 20 568.
