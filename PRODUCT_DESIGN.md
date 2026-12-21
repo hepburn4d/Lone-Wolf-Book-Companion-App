@@ -129,3 +129,15 @@ The companion core should be usable independently before the complete digital re
 - Rule enforcement is traceable to verified source material; uncertain cases are surfaced rather than guessed.
 - Saves survive refreshes and can support multiple characters and adventures.
 - The interface remains practical on a narrow mobile screen.
+
+
+## Rules-driven interaction and mobile UX
+
+- Keep the interface concise: use clear labels, familiar controls and short contextual messages. Avoid long explanatory paragraphs in the normal play flow; detailed explanations belong in the Rules reference.
+- Disable browser page zoom gestures on the app surface to prevent accidental double-tap and pinch zoom during play. Preserve normal scrolling and control interaction.
+- The selected book determines the available rules, section range, character creation flow, discipline limits, equipment capacities, advancement and transfer rules.
+- Book 1 character creation must enforce exactly five Kai Disciplines from the ten available. Weaponskill requires its associated weapon specialisation.
+- Progression is earned only when a book is marked successfully completed. Choosing a later book must not automatically grant the disciplines, skills, statistics or equipment of earlier adventures.
+- A rules engine should be data-driven and book-specific. It must distinguish permanent base statistics, derived discipline/Lore-circle bonuses, temporary effects and current resources.
+- When a player changes book or imports a character, validate the character against that book's rules. Do not silently remove or rewrite existing choices; surface conflicts and ask the player how to resolve them.
+- Where a rule has not yet been verified, leave the action manual and identify the uncertainty rather than guessing.
