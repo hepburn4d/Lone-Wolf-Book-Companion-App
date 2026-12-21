@@ -52,8 +52,8 @@ All 20 books were audited from the supplied three source archives:
 | 19 | Wolf's Bane | 350 | 532 | 46 |
 | 20 | The Curse of Naar | 350 | 568 | 44 |
 
-- Total numbered sections: 7,000.
-- Total internal numbered-section links audited: 11,677.
+- Total numbered sections: 7,050.
+- Total internal numbered-section links audited: 11,211.
 - Missing numbered sections: 0 across all books.
 - Unresolved numbered-section links: 0 across all books.
 - Referenced section images missing from source archives: 0.
