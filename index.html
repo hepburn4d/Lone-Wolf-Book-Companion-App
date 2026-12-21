@@ -1,60 +1,189 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111b18">
-  <meta name="description" content="A personal digital companion for the Lone Wolf gamebook series.">
-  <title>Lone Wolf — Book Companion</title>
-  <style>
-    :root{color-scheme:dark;--bg:#101815;--panel:#19231f;--gold:#d8b66b;--muted:#aab6ac;--line:#344139}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#26382d 0%,var(--bg) 58%);color:#f2f0e7;font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column}
-    main{width:min(100% - 36px,760px);margin:auto;padding:64px 0 48px;text-align:center}
-    .sigil{width:76px;height:76px;border:1px solid #8e7849;border-radius:50%;display:grid;place-items:center;margin:0 auto 28px;color:var(--gold);font-size:34px;box-shadow:0 0 48px #d8b66b18}
-    .eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-    h1{font-size:clamp(42px,10vw,72px);line-height:.98;font-weight:500;letter-spacing:.025em;margin:18px 0 16px}
-    .subtitle{font-size:clamp(17px,4vw,21px);line-height:1.55;color:#d4d8ce;max-width:570px;margin:0 auto}
-    .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:42px auto;width:min(100%,440px)}
-    .panel{background:#19231fbd;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:0 auto;max-width:560px;text-align:left}
-    .panel h2{font-size:22px;font-weight:500;margin:0 0 12px;color:var(--gold)}
-    .panel p{font:15px/1.7 system-ui,sans-serif;color:#c1cbc2;margin:0}
-    .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-    .feature{border:1px solid #344139;border-radius:9px;padding:12px 13px;font:13px/1.4 system-ui,sans-serif;color:#dce2d9}
-    .feature span{display:block;color:var(--gold);font-size:17px;margin-bottom:5px}
-    footer{padding:0 18px 24px;text-align:center;color:#89978d;font:11px/1.7 system-ui,sans-serif}
-    footer a{color:#cbb47e;text-decoration:none}
-    #build{color:#aab6ac}
-    @media(max-width:420px){main{padding-top:46px}.panel{padding:22px 18px}.features{grid-template-columns:1fr 1fr}.feature{padding:11px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="A mobile-first Lone Wolf gamebook reader and companion.">
+<title>Lone Wolf — Book Companion</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1512;--surface:#17211c;--surface2:#202c25;--line:#34443a;--gold:#d9b96f;--gold2:#a98b4d;--ink:#f0eee5;--muted:#aab6aa;--green:#9eb69e;--danger:#d58c7e;--radius:16px}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 75% -15%,#2c4032 0,transparent 42%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:26px 16px 18px;border-right:1px solid #2b3930;background:#111a15eF;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px}.sigil{width:42px;height:42px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px;flex:none}.brand strong{display:block;font:500 17px Georgia,serif;letter-spacing:.08em}.brand small{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.nav-label{padding:12px 12px 8px;color:#7f8f82;font-size:10px;letter-spacing:.17em;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#bdc8bd;border-radius:11px;padding:12px;display:flex;align-items:center;gap:12px;text-align:left;font-size:14px}.nav button .ico{width:20px;text-align:center;color:var(--gold);font-size:17px}.nav button.active{background:#29372d;border-color:#465846;color:#fff}.nav button:hover{background:#202c25}
+.side-bottom{margin-top:auto}.active-adventure{padding:14px;border:1px solid var(--line);border-radius:13px;background:#17221b}.active-adventure small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}.active-adventure strong{font:17px Georgia,serif}.active-adventure p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+main{min-width:0;padding:30px clamp(18px,4vw,54px) 54px;max-width:1500px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--gold);font-weight:600}.top-actions{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#c4cec3;font-size:11px;background:#17211c}.mode{color:var(--gold);border-color:#655637}
+.page-head{margin:0 0 24px}.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.page-head h1{font:500 clamp(30px,4vw,43px)/1.08 Georgia,serif;margin:9px 0 8px;letter-spacing:.01em}.page-head p{color:var(--muted);margin:0;max-width:680px;line-height:1.65}
+.grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#1b2820f5,#151e19f5);padding:20px;min-width:0}.card h2,.card h3{font:500 20px Georgia,serif;margin:0 0 8px}.card h3{font-size:17px}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.6}.gold{color:var(--gold)}.hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);background:linear-gradient(110deg,#293a2d,#1a271f 65%,#17221c);border-color:#56664e}.hero:after{content:"✦";position:absolute;right:4%;top:-32px;color:#d9b96f12;font:230px Georgia,serif;pointer-events:none}.hero h2{font:500 clamp(26px,4vw,38px) Georgia,serif;margin:10px 0}.hero p{max-width:580px;color:#d0d8ce;line-height:1.7;margin:0 0 20px}.btn{border:1px solid #79673e;background:linear-gradient(180deg,#e0c47e,#c9a95f);color:#1a2119;border-radius:10px;padding:11px 15px;font-weight:700;font-size:13px}.btn:hover{filter:brightness(1.07)}.btn.secondary{background:#202d24;border-color:#4b5b4c;color:#e7e8dd}.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}.btn.danger{background:#38231f;border-color:#70443a;color:#f0c4b9}.btn:disabled{opacity:.4;cursor:not-allowed}
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{padding:15px;border-radius:12px;background:#111a15;border:1px solid #2f3e33}.stat span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em}.stat strong{display:block;font:26px Georgia,serif;color:var(--gold);margin-top:6px}
+.feature-list{display:grid;gap:10px}.feature-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #2d3b31;border-radius:11px;background:#17221b}.feature-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#2a382c;color:var(--gold);font-size:17px;flex:none}.feature-row strong{display:block;font-size:13px}.feature-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.book{min-height:158px;padding:15px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(150deg,#28392c,#17221b);display:flex;flex-direction:column;justify-content:space-between}.book .num{font:28px Georgia,serif;color:var(--gold)}.book strong{font:16px Georgia,serif}.book small{font-size:10px;color:var(--muted);line-height:1.5}
+label{display:block;color:#c5cec4;font-size:11px;font-weight:600;letter-spacing:.04em;margin:0 0 7px}.field{min-width:0}input,select,textarea{width:100%;border:1px solid #405044;border-radius:9px;background:#101913;color:var(--ink);padding:11px 12px;outline:none;min-height:43px}input:focus,select:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 3px #d9b96f19}input[type=number]{font-variant-numeric:tabular-nums}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-title h2{margin:0}.discipline-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check-item{display:flex;align-items:center;gap:9px;border:1px solid #354438;border-radius:9px;padding:10px;color:#d7ded4;font-size:12px}.check-item input{width:16px;height:16px;min-height:0;accent-color:#c9a95f}
+.dice-result{font:54px Georgia,serif;color:var(--gold);min-height:72px;display:grid;place-items:center;border:1px dashed #6e6040;border-radius:13px;background:#121b15;margin:12px 0}.log{display:grid;gap:7px;max-height:180px;overflow:auto}.log-item{display:flex;justify-content:space-between;border-bottom:1px solid #2c3a30;padding:7px 2px;font-size:12px;color:var(--muted)}
+.notice{padding:12px 14px;border-radius:10px;border:1px solid #665737;background:#302a1b;color:#e5d5a8;font-size:12px;line-height:1.6}.empty{padding:26px 18px;text-align:center;border:1px dashed #485649;border-radius:13px;color:var(--muted)}.empty .symbol{font:32px Georgia,serif;color:var(--gold);margin-bottom:8px}
+.tabbar{display:none}.mobile-title{display:none}.build-footer{margin-top:36px;padding-top:16px;border-top:1px solid #29372e;color:#819084;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.build-footer a{color:#cbb47e;text-decoration:none}
+.hidden{display:none!important}
+@media(max-width:1000px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.app{display:block;padding-bottom:calc(72px + env(safe-area-inset-bottom))}.sidebar{display:none}main{padding:18px 16px 30px}.topbar{margin-bottom:24px}.top-actions .pill:first-child{display:none}.mobile-title{display:block;font:17px Georgia,serif;letter-spacing:.08em}.crumb{display:none}.page-head{margin-bottom:19px}.page-head h1{font-size:33px}.grid.two,.grid.three{grid-template-columns:1fr}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:17px}.hero{padding:25px 21px}.hero:after{font-size:150px;right:-4%;top:-15px}.tabbar{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;left:0;right:0;bottom:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#111a15f5;border-top:1px solid #354438;backdrop-filter:blur(16px);z-index:20}.tabbar button{background:transparent;border:0;border-radius:9px;color:#9eaa9f;display:grid;justify-items:center;gap:3px;padding:5px 0;font-size:9px}.tabbar button span{font-size:19px;line-height:1.2}.tabbar button.active{color:var(--gold);background:#263329}.build-footer{font-size:9px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){.form-grid,.form-grid.three{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:23px}.book{min-height:145px;padding:12px}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="sigil" aria-hidden="true">✦</div>
-    <div class="eyebrow">A personal gamebook companion</div>
-    <h1>LONE WOLF</h1>
-    <p class="subtitle">Your journey through Magnamund begins here.</p>
-    <div class="rule"></div>
-    <section class="panel" aria-labelledby="welcome">
-      <h2 id="welcome">The adventure is taking shape.</h2>
-      <p>This is the starting point for a personal digital companion to the Lone Wolf gamebooks. The aim is to bring your library, reading progress and game tools together in one place, while keeping the spirit and rules of the original adventures.</p>
-      <div class="features">
-        <div class="feature"><span>01</span>Book library</div>
-        <div class="feature"><span>02</span>Reading progress</div>
-        <div class="feature"><span>03</span>Character &amp; equipment</div>
-        <div class="feature"><span>04</span>Combat &amp; rules</div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="sigil">✦</div><div><strong>LONE WOLF</strong><small>Book companion</small></div></div>
+  <div class="nav-label">Your adventure</div>
+  <nav class="nav" id="sideNav">
+    <button data-page="library" class="active"><span class="ico">⌂</span>Library</button>
+    <button data-page="reader"><span class="ico">▤</span>Reader</button>
+    <button data-page="character"><span class="ico">♙</span>Character</button>
+    <button data-page="combat"><span class="ico">⚔</span>Combat</button>
+    <button data-page="rules"><span class="ico">✧</span>Rules</button>
+  </nav>
+  <div class="side-bottom"><div class="active-adventure"><small>Current character</small><strong id="sideCharacter">New Kai Lord</strong><p id="sideProgress">No adventure selected yet.</p></div></div>
+</aside>
+<main>
+  <div class="topbar"><div class="crumb">MAGNAMUND <span class="gold">/</span> <b id="crumbPage">LIBRARY</b></div><div class="mobile-title">✦ LONE WOLF</div><div class="top-actions"><span class="pill mode">PERSONAL COMPANION</span><span class="pill" id="saveStatus">Saved locally</span></div></div>
+  <section id="page-library" class="page">
+    <header class="page-head"><div class="eyebrow">The journey begins</div><h1>Your library</h1><p>Choose an adventure, or keep your character close while you read a physical book. Your character and game tools are shared across both ways of playing.</p></header>
+    <div class="card hero">
+      <div class="eyebrow">A living companion for the Lone Wolf series</div>
+      <h2>Enter the world of Magnamund.</h2>
+      <p>Read in the app or use it alongside your own gamebook. Track your Kai abilities, equipment and Endurance, roll random numbers and keep your adventure in one place.</p>
+      <button class="btn" data-go="character">Set up your character <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><div class="section-title"><h2>Continue your journey</h2><span class="gold">✦</span></div><p class="muted small" id="libraryProgress">Your adventure hasn't started yet. You can still use the companion tools independently.</p><button class="btn secondary" data-go="reader">Open reader / set position</button></div>
+      <div class="card"><div class="section-title"><h2>Quick tools</h2><span class="gold">⚔</span></div><div class="feature-list"><div class="feature-row"><div class="feature-icon">◉</div><div><strong>Random number</strong><small>Generate a result from 0 to 9.</small></div><button class="btn ghost" style="margin-left:auto" data-go="combat">Open</button></div><div class="feature-row"><div class="feature-icon">♙</div><div><strong>Character sheet</strong><small>Manage your current adventurer.</small></div><button class="btn ghost" style="margin-left:auto" data-go="character">Open</button></div></div></div>
+    </div>
+    <div class="section-title" style="margin-top:28px"><div><div class="eyebrow">The collection</div><h2 style="font:500 23px Georgia,serif;margin:6px 0 0">The 20-book series</h2></div><span class="pill">Catalogue pending</span></div>
+    <div class="notice" style="margin-bottom:14px">The four source archives have not yet been catalogued into the app. These are numbered placeholders, not book titles. Original text and illustrations will only be added after source validation and rights checks.</div>
+    <div class="book-grid" id="bookGrid"></div>
+  </section>
+
+  <section id="page-reader" class="page hidden">
+    <header class="page-head"><div class="eyebrow">Adventure mode · Companion mode</div><h1>The reader</h1><p>Read a digital section when book content is available, or use this space to keep your place while following a physical gamebook.</p></header>
+    <div class="grid two">
+      <div class="card">
+        <h2>Adventure position</h2><p class="muted small">Record the book and section you're currently reading. This works even when you're using a printed book.</p>
+        <div class="form-grid" style="margin-top:16px">
+          <div class="field"><label for="readerBook">Book</label><select id="readerBook"></select></div>
+          <div class="field"><label for="readerSection">Section number</label><input id="readerSection" type="number" min="1" step="1" placeholder="e.g. 1"></div>
+        </div>
+        <button class="btn" id="savePosition" style="margin-top:14px">Save position</button>
+        <p class="muted small" id="positionFeedback" aria-live="polite" style="margin:12px 0 0">No reading position saved.</p>
       </div>
-    </section>
-  </main>
-  <footer>
-    <div id="build">Build information loading…</div>
-    <div>Made for personal adventures in Magnamund.</div>
-    <div><a href="https://github.com/hepburn4d/Lone-Wolf-Book-Companion-App">Project repository</a></div>
-  </footer>
-  <script>
-    fetch('./version.json').then(r=>{if(!r.ok)throw new Error('Version unavailable');return r.json()}).then(v=>{
-      document.getElementById('build').textContent='Version '+v.version+' · Build '+v.build+' · '+v.commit+' · '+v.buildDate+' UTC';
-    }).catch(()=>{document.getElementById('build').textContent='Version 0.1.0 · Build information unavailable';});
-  </script>
-</body>
-</html>
+      <div class="card">
+        <h2>Reading tools</h2><div class="feature-list" style="margin-top:14px">
+          <div class="feature-row"><div class="feature-icon">↶</div><div><strong>Reading history</strong><small>Your saved position is retained locally.</small></div></div>
+          <div class="feature-row"><div class="feature-icon">⌕</div><div><strong>Section search</strong><small>Will be enabled when source sections are integrated.</small></div></div>
+          <div class="feature-row"><div class="feature-icon">☆</div><div><strong>Bookmarks</strong><small>Bookmark support will follow the book catalogue.</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="empty"><div class="symbol">▤</div><h2 style="margin:0 0 7px">Your story awaits</h2><p class="small" style="max-width:480px;margin:0 auto">The reading surface is ready for the validated book data. No original passages have been fabricated or substituted with sample text.</p></div></div>
+  </section>
+
+  <section id="page-character" class="page hidden">
+    <header class="page-head"><div class="eyebrow">Your hero · Shared character data</div><h1>Character sheet</h1><p>Keep your Kai Lord's details here whether you're reading digitally or playing from a physical book. Changes are saved on this device.</p></header>
+    <div class="grid two">
+      <div class="card">
+        <div class="section-title"><h2>Character identity</h2><span class="gold">♙</span></div>
+        <div class="field"><label for="charName">Character name</label><input id="charName" maxlength="40" placeholder="Name your Kai Lord"></div>
+        <div class="form-grid" style="margin-top:13px">
+          <div class="field"><label for="charBook">Current book</label><select id="charBook"></select></div>
+          <div class="field"><label for="charSection">Current section</label><input id="charSection" type="number" min="1" step="1" placeholder="—"></div>
+        </div>
+        <div class="form-grid three" style="margin-top:16px">
+          <div class="field"><label for="combatSkill">Combat Skill</label><input id="combatSkill" type="number" min="0" max="99" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="endurance">Endurance</label><input id="endurance" type="number" min="0" max="999" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="maxEndurance">Maximum EP</label><input id="maxEndurance" type="number" min="1" max="999" step="1" inputmode="numeric"></div>
+        </div>
+        <p class="muted small" style="margin:12px 0 0">Enter values from your current adventure. The app does not assume starting statistics or apply unverified rules.</p>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>Kai Disciplines</h2><span class="gold">✧</span></div>
+        <p class="muted small" style="margin-top:0">Select the disciplines your character currently possesses. Selection limits and book-specific eligibility will be added once the source rules are validated.</p>
+        <div class="discipline-list" id="disciplineList"></div>
+        <p class="muted small" id="disciplineCount" style="margin:12px 0 0">0 selected</p>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><div class="section-title"><h2>Weapons & equipment</h2><span class="gold">⚒</span></div>
+        <div class="form-grid"><div class="field"><label for="weapon1">Weapon 1</label><select id="weapon1"><option value="">Not recorded</option><option>Weapon — enter from book</option><option>Unarmed</option></select></div><div class="field"><label for="weapon2">Weapon 2</label><select id="weapon2"><option value="">Not recorded</option><option>Weapon — enter from book</option><option>Unarmed</option></select></div></div>
+        <div class="field" style="margin-top:13px"><label for="equipment">Other equipment & special items</label><textarea id="equipment" rows="3" placeholder="Record your equipment (one item per line)"></textarea></div>
+      </div>
+      <div class="card"><div class="section-title"><h2>Provisions & inventory</h2><span class="gold">◇</span></div>
+        <div class="form-grid"><div class="field"><label for="meals">Meals</label><input id="meals" type="number" min="0" max="99" step="1"></div><div class="field"><label for="goldCrowns">Crowns / currency</label><input id="goldCrowns" type="number" min="0" max="99999" step="1"></div></div>
+        <div class="field" style="margin-top:13px"><label for="inventory">Other inventory / notes</label><textarea id="inventory" rows="3" placeholder="Items, notes and adventure flags"></textarea></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="saveCharacter">Save character</button><button class="btn secondary" id="exportSave">Export save</button><button class="btn ghost" id="resetCharacter">Clear character</button></div>
+  </section>
+
+  <section id="page-combat" class="page hidden">
+    <header class="page-head"><div class="eyebrow">Game tools</div><h1>Combat & random numbers</h1><p>Quick access to the random number table and your current Endurance. Full combat automation will be added after the rules and enemy data have been verified against the source books.</p></header>
+    <div class="grid two">
+      <div class="card"><div class="eyebrow">Random number table</div><h2 style="margin-top:8px">Generate a number</h2><p class="muted small">Produces a random integer from 0 to 9. Use the result wherever the book's random number table calls for it.</p>
+        <div class="dice-result" id="diceResult" aria-live="polite">—</div><button class="btn" id="rollButton" style="width:100%">Generate random number</button><div class="log" id="rollLog" style="margin-top:14px"><div class="muted small">Your recent rolls will appear here.</div></div>
+      </div>
+      <div class="card"><div class="eyebrow">Character status</div><h2 style="margin-top:8px">Endurance tracker</h2><div class="stat-row" style="margin-top:16px"><div class="stat"><span>Current EP</span><strong id="combatEP">—</strong></div><div class="stat"><span>Maximum</span><strong id="combatMaxEP">—</strong></div><div class="stat"><span>Combat Skill</span><strong id="combatCS">—</strong></div></div>
+        <div class="form-grid" style="margin-top:16px"><div class="field"><label for="epChange">Adjust Endurance</label><input id="epChange" type="number" step="1" placeholder="+ or −"></div><div class="field" style="display:flex;align-items:end"><button class="btn secondary" id="applyEP" style="width:100%">Apply change</button></div></div><p class="muted small" id="epFeedback" aria-live="polite" style="margin-bottom:0">No changes applied.</p>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:16px">Combat resolution is intentionally not automated yet. The correct Combat Results Table, enemy statistics, modifiers and book-specific rules must be confirmed before the app calculates outcomes.</div>
+  </section>
+
+  <section id="page-rules" class="page hidden">
+    <header class="page-head"><div class="eyebrow">Knowledge of the Kai</div><h1>Rules reference</h1><p>A home for searchable rules, disciplines, equipment and gameplay guidance. Reference content will be drawn from the supplied source material rather than reconstructed from memory.</p></header>
+    <div class="grid two">
+      <div class="card"><div class="feature-icon" style="margin-bottom:14px">✧</div><h2>Kai Disciplines</h2><p class="muted small">Discipline descriptions, selection rules, progression and book-specific differences.</p><span class="pill">Awaiting source validation</span></div>
+      <div class="card"><div class="feature-icon" style="margin-bottom:14px">⚔</div><h2>Combat rules</h2><p class="muted small">Combat resolution, modifiers, enemy statistics and Endurance effects.</p><span class="pill">Awaiting source validation</span></div>
+      <div class="card"><div class="feature-icon" style="margin-bottom:14px">◇</div><h2>Equipment & provisions</h2><p class="muted small">Weapons, special items, meals, carrying limits and usage restrictions.</p><span class="pill">Awaiting source validation</span></div>
+      <div class="card"><div class="feature-icon" style="margin-bottom:14px">▤</div><h2>Adventure rules</h2><p class="muted small">Character creation, book transitions, special events and series continuity.</p><span class="pill">Awaiting source validation</span></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Why isn't everything automated yet?</h2><p class="muted small" style="line-height:1.8">The goal is to make the companion do the bookkeeping reliably. That means checking the actual rules and differences across the books before enforcing restrictions or calculating results. Until then, this version records your choices without pretending that unverified rules are definitive.</p></div>
+  </section>
+  <footer class="build-footer"><span id="buildInfo">Build information loading…</span><span><a href="https://github.com/hepburn4d/Lone-Wolf-Book-Companion-App">Repository</a> · Personal use</span></footer>
+</main>
+</div>
+<nav class="tabbar" id="mobileNav" aria-label="Main navigation">
+  <button data-page="library" class="active"><span>⌂</span>Library</button><button data-page="reader"><span>▤</span>Reader</button><button data-page="character"><span>♙</span>Character</button><button data-page="combat"><span>⚔</span>Combat</button><button data-page="rules"><span>✧</span>Rules</button>
+</nav>
+<script>
+(function(){
+'use strict';
+const STORAGE_KEY='loneWolfCompanion.v1';
+const disciplines=['Camouflage','Hunting','Sixth Sense','Tracking','Healing','Weaponskill','Mindshield','Mindblast','Animal Kinship','Mind Over Matter'];
+const blankState={character:{name:'',book:'',section:'',combatSkill:'',endurance:'',maxEndurance:'',disciplines:[],weapon1:'',weapon2:'',equipment:'',meals:'',goldCrowns:'',inventory:''},position:{book:'',section:''},rolls:[]};
+let state=loadState();
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return saved?{...blankState,...saved,character:{...blankState.character,...saved.character},position:{...blankState.position,...saved.position},rolls:Array.isArray(saved.rolls)?saved.rolls:[]}:structuredClone(blankState)}catch(e){return JSON.parse(JSON.stringify(blankState))}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));document.getElementById('saveStatus').textContent='Saved locally'}catch(e){document.getElementById('saveStatus').textContent='Save unavailable'}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setPage(page){document.querySelectorAll('.page').forEach(el=>el.classList.toggle('hidden',el.id!=='page-'+page));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));document.getElementById('crumbPage').textContent=page.toUpperCase();window.scrollTo({top:0,behavior:'smooth'});if(page==='character')renderCharacter();if(page==='combat')renderCombat()}
+document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',()=>setPage(el.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>setPage(el.dataset.go)));
+function populateBooks(){const options='<option value="">Not selected</option>'+Array.from({length:20},(_,i)=>'<option value="'+(i+1)+'">Book '+(i+1)+'</option>').join('');['readerBook','charBook'].forEach(id=>document.getElementById(id).innerHTML=options);document.getElementById('bookGrid').innerHTML=Array.from({length:20},(_,i)=>'<div class="book"><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><strong>Book '+(i+1)+'</strong><small>Title and details awaiting catalogue</small></div></div>').join('')}
+function renderDisciplines(){const holder=document.getElementById('disciplineList');holder.innerHTML=disciplines.map((d,i)=>'<label class="check-item"><input type="checkbox" data-discipline="'+esc(d)+'" '+(state.character.disciplines.includes(d)?'checked':'')+'><span>'+esc(d)+'</span></label>').join('');holder.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{const d=input.dataset.discipline;if(input.checked&&!state.character.disciplines.includes(d))state.character.disciplines.push(d);if(!input.checked)state.character.disciplines=state.character.disciplines.filter(x=>x!==d);document.getElementById('disciplineCount').textContent=state.character.disciplines.length+' selected';persist()}));document.getElementById('disciplineCount').textContent=state.character.disciplines.length+' selected'}
+const charFields=['charName','charBook','charSection','combatSkill','endurance','maxEndurance','weapon1','weapon2','equipment','meals','goldCrowns','inventory'];
+const mapFields={charName:'name',charBook:'book',charSection:'section',combatSkill:'combatSkill',endurance:'endurance',maxEndurance:'maxEndurance',weapon1:'weapon1',weapon2:'weapon2',equipment:'equipment',meals:'meals',goldCrowns:'goldCrowns',inventory:'inventory'};
+function readCharacterForm(){charFields.forEach(id=>state.character[mapFields[id]]=document.getElementById(id).value);persist();renderStatus()}
+function renderCharacter(){charFields.forEach(id=>{const el=document.getElementById(id);const key=mapFields[id];if(document.activeElement!==el)el.value=state.character[key]??''});renderDisciplines();renderStatus()}
+function renderStatus(){const c=state.character;document.getElementById('sideCharacter').textContent=c.name||'New Kai Lord';document.getElementById('sideProgress').textContent=c.book?'Book '+c.book+(c.section?' · Section '+c.section:''):'No adventure selected yet.';document.getElementById('libraryProgress').textContent=c.book?'Currently on Book '+c.book+(c.section?', section '+c.section:'')+'. Your character data is shared across all modes.':"Your adventure hasn't started yet. You can still use the companion tools independently.";document.getElementById('combatEP').textContent=c.endurance||'—';document.getElementById('combatMaxEP').textContent=c.maxEndurance||'—';document.getElementById('combatCS').textContent=c.combatSkill||'—'}
+charFields.forEach(id=>document.getElementById(id).addEventListener('change',readCharacterForm));
+document.getElementById('saveCharacter').addEventListener('click',()=>{readCharacterForm();document.getElementById('saveCharacter').textContent='Saved';setTimeout(()=>document.getElementById('saveCharacter').textContent='Save character',1200)});
+document.getElementById('resetCharacter').addEventListener('click',()=>{if(!confirm('Clear the character sheet on this device? This cannot be undone unless you exported a save.'))return;state.character={...blankState.character};persist();renderCharacter()});
+document.getElementById('exportSave').addEventListener('click',()=>{readCharacterForm();const blob=new Blob([JSON.stringify({app:'Lone Wolf Book Companion',schema:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lone-wolf-save.json';a.click();URL.revokeObjectURL(url)});
+document.getElementById('savePosition').addEventListener('click',()=>{const book=document.getElementById('readerBook').value,section=document.getElementById('readerSection').value;if(!book||!section||Number(section)<1){document.getElementById('positionFeedback').textContent='Choose a book and enter a valid section number.';return}state.position={book,section};state.character.book=book;state.character.section=section;persist();renderStatus();document.getElementById('positionFeedback').textContent='Saved: Book '+book+', section '+section+'.';});
+function renderPosition(){document.getElementById('readerBook').value=state.position.book||'';document.getElementById('readerSection').value=state.position.section||'';document.getElementById('charBook').value=state.character.book||'';document.getElementById('charSection').value=state.character.section||'';document.getElementById('positionFeedback').textContent=state.position.book?'Saved: Book '+state.position.book+', section '+state.position.section+'.':'No reading position saved.'}
+document.getElementById('rollButton').addEventListener('click',()=>{const n=Math.floor(Math.random()*10);state.rolls.unshift({n,at:new Date().toLocaleTimeString()});state.rolls=state.rolls.slice(0,8);document.getElementById('diceResult').textContent=n;persist();renderRolls()});
+function renderRolls(){const el=document.getElementById('rollLog');el.innerHTML=state.rolls.length?state.rolls.map((r,i)=>'<div class="log-item"><span>Roll '+(state.rolls.length-i)+' · '+esc(r.at)+'</span><strong class="gold">'+r.n+'</strong></div>').join(''):'<div class="muted small">Your recent rolls will appear here.</div>'}
+document.getElementById('applyEP').addEventListener('click',()=>{const amount=Number(document.getElementById('epChange').value);if(!Number.isFinite(amount)||document.getElementById('epChange').value===''){document.getElementById('epFeedback').textContent='Enter a positive or negative whole number.';return}const current=Number(state.character.endurance);const max=Number(state.character.maxEndurance);if(!Number.isFinite(current)||state.character.endurance===''){document.getElementById('epFeedback').textContent='Enter your current Endurance on the character sheet first.';return}let next=Math.max(0,current+Math.trunc(amount));if(Number.isFinite(max)&&state.character.maxEndurance!=='')next=Math.min(max,next);state.character.endurance=String(next);document.getElementById('endurance').value=next;document.getElementById('epChange').value='';persist();renderStatus();document.getElementById('epFeedback').textContent='Endurance changed by '+(amount>0?'+':'')+Math.trunc(amount)+' to '+next+'.';});
+function renderCombat(){renderStatus();renderRolls()}
+populateBooks();renderCharacter();renderPosition();renderStatus();renderRolls();
+fetch('./version.json').then(r=>{if(!r.ok)throw new Error('missing');return r.json()}).then(v=>{const info='Version '+v.version+' · Build '+v.build+' · '+v.commit+' · '+v.buildDate+' UTC';document.getElementById('buildInfo').textContent=info}).catch(()=>{document.getElementById('buildInfo').textContent='Version 0.2.0 · Build metadata unavailable'});
+})();
+</script>
+</body></html>
