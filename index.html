@@ -254,7 +254,7 @@ async function readerInit(){readerLoadLists();try{for(let n=1;n<=20;n++){const r
 document.getElementById('importReaderZip').addEventListener('click',()=>document.getElementById('readerZipInput').click());
 document.getElementById('readerZipInput').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importReaderArchive(file);e.target.value=''});
 document.getElementById('goSection').addEventListener('click',()=>readerOpenSection(Number(document.getElementById('readerSection').value),true,Number(document.getElementById('readerBook').value)));
-document.getElementById('readerSection').addEventListener('keydown',e=>{if(e.key==='Enter')readerOpenSection(Number(e.target.value),true,Number(document.getElementById('readerBook').value))});
+document.getElementById('readerSection').addEventListener('keydown',e=>{if(e.key==='Enter')readerOpenSection(Number(e.target.value),true,Number(document.getElementById('readerBook').value))});document.getElementById('readerBook').addEventListener('change',()=>updateSectionLimit());
 document.getElementById('readerBack').addEventListener('click',()=>{const last=readerHistory.shift();if(last){readerSaveLists();readerOpenSection(Number(last.section),false,Number(last.book||1))}});
 document.getElementById('readerPrev').addEventListener('click',()=>readerOpenSection(readerCurrentSection-1,true,readerCurrentBook));
 document.getElementById('readerNext').addEventListener('click',()=>readerOpenSection(readerCurrentSection+1,true,readerCurrentBook));
