@@ -91,3 +91,27 @@ Other rules that need explicit modelling include: Hunting and meal consumption; 
 ## Current implementation note
 
 The current app shell now includes the verified 20-book titles and section counts, validates reader section numbers, and enforces the five-discipline maximum when Book 1 is selected. This is the first book-specific rule gate, not a claim that the complete rules engine is finished.
+
+
+## Guided adventure setup — implemented in Build 4
+
+The Library now provides a guided start/continue flow.
+
+- New characters can begin at the three series entry points: Book 1, Book 6 or Book 13.
+- Other books require the immediately preceding book to be explicitly marked complete in the save.
+- Book 1 creation rolls Combat Skill (10 + random result), Endurance (20 + random result), starting Gold Crowns and the random starting equipment item. It requires exactly five Kai Disciplines. If Weaponskill is selected, the weapon specialisation is randomly assigned using the Book 1 weapon table.
+- Book 6 creation rolls the Kai-series starting statistics, gives all ten Kai Disciplines, and requires three Magnakai Disciplines. If Weaponmastery is selected, three mastered weapons are chosen.
+- Book 13 creation rolls Combat Skill (25 + random result) and Endurance (30 + random result), gives all Kai and Magnakai Disciplines, and requires four Grand Master Disciplines. If Grand Weaponmastery is selected, two mastered weapons are chosen.
+- Book transitions require explicit completion records and award the next discipline. The Book 5 to Book 6 transition also completes the tenth Kai Discipline; the Book 12 to Book 13 transition completes the tenth Magnakai Discipline.
+- Magnakai Weaponmastery and Grand Weaponmastery each gain further weapon specialisations as the character advances through their respective series.
+- Grand Master progression adds +1 basic Combat Skill and +2 basic Endurance for each Grand Master Discipline above the original four.
+- Book-specific starting equipment choice lists and Gold Crown starting additions are presented for the books with parsed equipment choices. Book 11's continuing-character rules bypass the new-equipment selection, as stated in its source.
+- Selected equipment is recorded. Where a new weapon cannot fit in an occupied weapon slot, it is retained as a visible item requiring player review rather than silently replacing a carried weapon.
+
+### Known limits after this implementation
+
+- Backpack capacity and the Grand Master Special Item capacity are not yet enforced against the complete carried inventory.
+- Some item-specific modifiers, Lore-circle bonuses, and detailed weapon mastery effects remain to be modelled.
+- The player must explicitly mark a book complete. The app does not infer narrative completion or make story decisions.
+- Combat Results Tables and enemy-specific rules are not yet automated.
+- The current save model is still a single active character/adventure; multi-character save management remains outstanding.
