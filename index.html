@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b18">
+  <meta name="description" content="A personal digital companion for the Lone Wolf gamebook series.">
+  <title>Lone Wolf — Book Companion</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101815;--panel:#19231f;--gold:#d8b66b;--muted:#aab6ac;--line:#344139}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#26382d 0%,var(--bg) 58%);color:#f2f0e7;font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column}
+    main{width:min(100% - 36px,760px);margin:auto;padding:64px 0 48px;text-align:center}
+    .sigil{width:76px;height:76px;border:1px solid #8e7849;border-radius:50%;display:grid;place-items:center;margin:0 auto 28px;color:var(--gold);font-size:34px;box-shadow:0 0 48px #d8b66b18}
+    .eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+    h1{font-size:clamp(42px,10vw,72px);line-height:.98;font-weight:500;letter-spacing:.025em;margin:18px 0 16px}
+    .subtitle{font-size:clamp(17px,4vw,21px);line-height:1.55;color:#d4d8ce;max-width:570px;margin:0 auto}
+    .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:42px auto;width:min(100%,440px)}
+    .panel{background:#19231fbd;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:0 auto;max-width:560px;text-align:left}
+    .panel h2{font-size:22px;font-weight:500;margin:0 0 12px;color:var(--gold)}
+    .panel p{font:15px/1.7 system-ui,sans-serif;color:#c1cbc2;margin:0}
+    .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+    .feature{border:1px solid #344139;border-radius:9px;padding:12px 13px;font:13px/1.4 system-ui,sans-serif;color:#dce2d9}
+    .feature span{display:block;color:var(--gold);font-size:17px;margin-bottom:5px}
+    footer{padding:0 18px 24px;text-align:center;color:#89978d;font:11px/1.7 system-ui,sans-serif}
+    footer a{color:#cbb47e;text-decoration:none}
+    #build{color:#aab6ac}
+    @media(max-width:420px){main{padding-top:46px}.panel{padding:22px 18px}.features{grid-template-columns:1fr 1fr}.feature{padding:11px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="sigil" aria-hidden="true">✦</div>
+    <div class="eyebrow">A personal gamebook companion</div>
+    <h1>LONE WOLF</h1>
+    <p class="subtitle">Your journey through Magnamund begins here.</p>
+    <div class="rule"></div>
+    <section class="panel" aria-labelledby="welcome">
+      <h2 id="welcome">The adventure is taking shape.</h2>
+      <p>This is the starting point for a personal digital companion to the Lone Wolf gamebooks. The aim is to bring your library, reading progress and game tools together in one place, while keeping the spirit and rules of the original adventures.</p>
+      <div class="features">
+        <div class="feature"><span>01</span>Book library</div>
+        <div class="feature"><span>02</span>Reading progress</div>
+        <div class="feature"><span>03</span>Character &amp; equipment</div>
+        <div class="feature"><span>04</span>Combat &amp; rules</div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div id="build">Build information loading…</div>
+    <div>Made for personal adventures in Magnamund.</div>
+    <div><a href="https://github.com/hepburn4d/Lone-Wolf-Book-Companion-App">Project repository</a></div>
+  </footer>
+  <script>
+    fetch('./version.json').then(r=>{if(!r.ok)throw new Error('Version unavailable');return r.json()}).then(v=>{
+      document.getElementById('build').textContent='Version '+v.version+' · Build '+v.build+' · '+v.commit+' · '+v.buildDate+' UTC';
+    }).catch(()=>{document.getElementById('build').textContent='Version 0.1.0 · Build information unavailable';});
+  </script>
+</body>
+</html>
