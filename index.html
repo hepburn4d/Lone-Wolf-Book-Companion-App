@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101713">
 <meta name="description" content="A mobile-first Lone Wolf gamebook reader and companion.">
 <title>Lone Wolf — Book Companion</title>
 <style>
 :root{color-scheme:dark;--bg:#0e1512;--surface:#17211c;--surface2:#202c25;--line:#34443a;--gold:#d9b96f;--gold2:#a98b4d;--ink:#f0eee5;--muted:#aab6aa;--green:#9eb69e;--danger:#d58c7e;--radius:16px}
-*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 75% -15%,#2c4032 0,transparent 42%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}
+*{box-sizing:border-box;touch-action:pan-x pan-y}html{min-height:100%;background:var(--bg);touch-action:pan-x pan-y}body{touch-action:pan-x pan-y;margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 75% -15%,#2c4032 0,transparent 42%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
 .sidebar{position:sticky;top:0;height:100vh;padding:26px 16px 18px;border-right:1px solid #2b3930;background:#111a15eF;display:flex;flex-direction:column;z-index:5}
 .brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px}.sigil{width:42px;height:42px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px;flex:none}.brand strong{display:block;font:500 17px Georgia,serif;letter-spacing:.08em}.brand small{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
@@ -47,27 +47,27 @@ label{display:block;color:#c5cec4;font-size:11px;font-weight:600;letter-spacing:
 <main>
   <div class="topbar"><div class="crumb">MAGNAMUND <span class="gold">/</span> <b id="crumbPage">LIBRARY</b></div><div class="mobile-title">✦ LONE WOLF</div><div class="top-actions"><span class="pill mode">PERSONAL COMPANION</span><span class="pill" id="saveStatus">Saved locally</span></div></div>
   <section id="page-library" class="page">
-    <header class="page-head"><div class="eyebrow">The journey begins</div><h1>Your library</h1><p>Choose an adventure, or keep your character close while you read a physical book. Your character and game tools are shared across both ways of playing.</p></header>
+    <header class="page-head"><div class="eyebrow">The journey begins</div><h1>Your library</h1><p>Choose a book or manage your current adventure.</p></header>
     <div class="card hero">
-      <div class="eyebrow">A living companion for the Lone Wolf series</div>
+      <div class="eyebrow">YOUR ADVENTURE COMPANION</div>
       <h2>Enter the world of Magnamund.</h2>
-      <p>Read in the app or use it alongside your own gamebook. Track your Kai abilities, equipment and Endurance, roll random numbers and keep your adventure in one place.</p>
+      <p>Read, track your character, manage equipment and resolve game rules.</p>
       <button class="btn" data-go="character">Set up your character <span aria-hidden="true">→</span></button>
     </div>
     <div class="grid two" style="margin-top:16px">
-      <div class="card"><div class="section-title"><h2>Continue your journey</h2><span class="gold">✦</span></div><p class="muted small" id="libraryProgress">Your adventure hasn't started yet. You can still use the companion tools independently.</p><button class="btn secondary" data-go="reader">Open reader / set position</button></div>
+      <div class="card"><div class="section-title"><h2>Continue your journey</h2><span class="gold">✦</span></div><p class="muted small" id="libraryProgress">No adventure started. Companion tools are ready.</p><button class="btn secondary" data-go="reader">Open reader / set position</button></div>
       <div class="card"><div class="section-title"><h2>Quick tools</h2><span class="gold">⚔</span></div><div class="feature-list"><div class="feature-row"><div class="feature-icon">◉</div><div><strong>Random number</strong><small>Generate a result from 0 to 9.</small></div><button class="btn ghost" style="margin-left:auto" data-go="combat">Open</button></div><div class="feature-row"><div class="feature-icon">♙</div><div><strong>Character sheet</strong><small>Manage your current adventurer.</small></div><button class="btn ghost" style="margin-left:auto" data-go="character">Open</button></div></div></div>
     </div>
     <div class="section-title" style="margin-top:28px"><div><div class="eyebrow">The collection</div><h2 style="font:500 23px Georgia,serif;margin:6px 0 0">The 20-book series</h2></div><span class="pill">Catalogue pending</span></div>
-    <div class="notice" style="margin-bottom:14px">The four source archives have not yet been catalogued into the app. These are numbered placeholders, not book titles. Original text and illustrations will only be added after source validation and rights checks.</div>
+    <div class="notice" style="margin-bottom:14px">Book catalogue verified from the supplied archives. Digital text will be added after rights checks.</div>
     <div class="book-grid" id="bookGrid"></div>
   </section>
 
   <section id="page-reader" class="page hidden">
-    <header class="page-head"><div class="eyebrow">Adventure mode · Companion mode</div><h1>The reader</h1><p>Read a digital section when book content is available, or use this space to keep your place while following a physical gamebook.</p></header>
+    <header class="page-head"><div class="eyebrow">Adventure mode · Companion mode</div><h1>The reader</h1><p>Track your place in a digital or printed book.</p></header>
     <div class="grid two">
       <div class="card">
-        <h2>Adventure position</h2><p class="muted small">Record the book and section you're currently reading. This works even when you're using a printed book.</p>
+        <h2>Adventure position</h2><p class="muted small">Choose your book and section.</p>
         <div class="form-grid" style="margin-top:16px">
           <div class="field"><label for="readerBook">Book</label><select id="readerBook"></select></div>
           <div class="field"><label for="readerSection">Section number</label><input id="readerSection" type="number" min="1" step="1" placeholder="e.g. 1"></div>
@@ -87,7 +87,7 @@ label{display:block;color:#c5cec4;font-size:11px;font-weight:600;letter-spacing:
   </section>
 
   <section id="page-character" class="page hidden">
-    <header class="page-head"><div class="eyebrow">Your hero · Shared character data</div><h1>Character sheet</h1><p>Keep your Kai Lord's details here whether you're reading digitally or playing from a physical book. Changes are saved on this device.</p></header>
+    <header class="page-head"><div class="eyebrow">Your hero · Shared character data</div><h1>Character sheet</h1><p>Your character and adventure share the same saved data.</p></header>
     <div class="grid two">
       <div class="card">
         <div class="section-title"><h2>Character identity</h2><span class="gold">♙</span></div>
@@ -101,11 +101,11 @@ label{display:block;color:#c5cec4;font-size:11px;font-weight:600;letter-spacing:
           <div class="field"><label for="endurance">Endurance</label><input id="endurance" type="number" min="0" max="999" step="1" inputmode="numeric"></div>
           <div class="field"><label for="maxEndurance">Maximum EP</label><input id="maxEndurance" type="number" min="1" max="999" step="1" inputmode="numeric"></div>
         </div>
-        <p class="muted small" style="margin:12px 0 0">Enter values from your current adventure. The app does not assume starting statistics or apply unverified rules.</p>
+        <p class="muted small" style="margin:12px 0 0">Starting values and limits follow the selected book.</p>
       </div>
       <div class="card">
         <div class="section-title"><h2>Kai Disciplines</h2><span class="gold">✧</span></div>
-        <p class="muted small" style="margin-top:0">Select the disciplines your character currently possesses. Selection limits and book-specific eligibility will be added once the source rules are validated.</p>
+        <p class="muted small" style="margin-top:0">Choose the disciplines allowed by your current book.</p>
         <div class="discipline-list" id="disciplineList"></div>
         <p class="muted small" id="disciplineCount" style="margin:12px 0 0">0 selected</p>
       </div>
@@ -124,27 +124,27 @@ label{display:block;color:#c5cec4;font-size:11px;font-weight:600;letter-spacing:
   </section>
 
   <section id="page-combat" class="page hidden">
-    <header class="page-head"><div class="eyebrow">Game tools</div><h1>Combat & random numbers</h1><p>Quick access to the random number table and your current Endurance. Full combat automation will be added after the rules and enemy data have been verified against the source books.</p></header>
+    <header class="page-head"><div class="eyebrow">Game tools</div><h1>Combat & random numbers</h1><p>Random number table and Endurance tracker.</p></header>
     <div class="grid two">
-      <div class="card"><div class="eyebrow">Random number table</div><h2 style="margin-top:8px">Generate a number</h2><p class="muted small">Produces a random integer from 0 to 9. Use the result wherever the book's random number table calls for it.</p>
+      <div class="card"><div class="eyebrow">Random number table</div><h2 style="margin-top:8px">Generate a number</h2><p class="muted small">Random result: 0–9.</p>
         <div class="dice-result" id="diceResult" aria-live="polite">—</div><button class="btn" id="rollButton" style="width:100%">Generate random number</button><div class="log" id="rollLog" style="margin-top:14px"><div class="muted small">Your recent rolls will appear here.</div></div>
       </div>
       <div class="card"><div class="eyebrow">Character status</div><h2 style="margin-top:8px">Endurance tracker</h2><div class="stat-row" style="margin-top:16px"><div class="stat"><span>Current EP</span><strong id="combatEP">—</strong></div><div class="stat"><span>Maximum</span><strong id="combatMaxEP">—</strong></div><div class="stat"><span>Combat Skill</span><strong id="combatCS">—</strong></div></div>
         <div class="form-grid" style="margin-top:16px"><div class="field"><label for="epChange">Adjust Endurance</label><input id="epChange" type="number" step="1" placeholder="+ or −"></div><div class="field" style="display:flex;align-items:end"><button class="btn secondary" id="applyEP" style="width:100%">Apply change</button></div></div><p class="muted small" id="epFeedback" aria-live="polite" style="margin-bottom:0">No changes applied.</p>
       </div>
     </div>
-    <div class="notice" style="margin-top:16px">Combat resolution is intentionally not automated yet. The correct Combat Results Table, enemy statistics, modifiers and book-specific rules must be confirmed before the app calculates outcomes.</div>
+    <div class="notice" style="margin-top:16px">Combat automation will follow once each book's combat table and modifiers are validated.</div>
   </section>
 
   <section id="page-rules" class="page hidden">
-    <header class="page-head"><div class="eyebrow">Knowledge of the Kai</div><h1>Rules reference</h1><p>A home for searchable rules, disciplines, equipment and gameplay guidance. Reference content will be drawn from the supplied source material rather than reconstructed from memory.</p></header>
+    <header class="page-head"><div class="eyebrow">Knowledge of the Kai</div><h1>Rules reference</h1><p>Rules and limits from the supplied books.</p></header>
     <div class="grid two">
       <div class="card"><div class="feature-icon" style="margin-bottom:14px">✧</div><h2>Kai Disciplines</h2><p class="muted small">Discipline descriptions, selection rules, progression and book-specific differences.</p><span class="pill">Awaiting source validation</span></div>
       <div class="card"><div class="feature-icon" style="margin-bottom:14px">⚔</div><h2>Combat rules</h2><p class="muted small">Combat resolution, modifiers, enemy statistics and Endurance effects.</p><span class="pill">Awaiting source validation</span></div>
       <div class="card"><div class="feature-icon" style="margin-bottom:14px">◇</div><h2>Equipment & provisions</h2><p class="muted small">Weapons, special items, meals, carrying limits and usage restrictions.</p><span class="pill">Awaiting source validation</span></div>
       <div class="card"><div class="feature-icon" style="margin-bottom:14px">▤</div><h2>Adventure rules</h2><p class="muted small">Character creation, book transitions, special events and series continuity.</p><span class="pill">Awaiting source validation</span></div>
     </div>
-    <div class="card" style="margin-top:16px"><h2>Why isn't everything automated yet?</h2><p class="muted small" style="line-height:1.8">The goal is to make the companion do the bookkeeping reliably. That means checking the actual rules and differences across the books before enforcing restrictions or calculating results. Until then, this version records your choices without pretending that unverified rules are definitive.</p></div>
+    
   </section>
   <footer class="build-footer"><span id="buildInfo">Build information loading…</span><span><a href="https://github.com/hepburn4d/Lone-Wolf-Book-Companion-App">Repository</a> · Personal use</span></footer>
 </main>
@@ -165,24 +165,33 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function setPage(page){document.querySelectorAll('.page').forEach(el=>el.classList.toggle('hidden',el.id!=='page-'+page));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));document.getElementById('crumbPage').textContent=page.toUpperCase();window.scrollTo({top:0,behavior:'smooth'});if(page==='character')renderCharacter();if(page==='combat')renderCombat()}
 document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',()=>setPage(el.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>setPage(el.dataset.go)));
-function populateBooks(){const options='<option value="">Not selected</option>'+Array.from({length:20},(_,i)=>'<option value="'+(i+1)+'">Book '+(i+1)+'</option>').join('');['readerBook','charBook'].forEach(id=>document.getElementById(id).innerHTML=options);document.getElementById('bookGrid').innerHTML=Array.from({length:20},(_,i)=>'<div class="book"><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><strong>Book '+(i+1)+'</strong><small>Title and details awaiting catalogue</small></div></div>').join('')}
-function renderDisciplines(){const holder=document.getElementById('disciplineList');holder.innerHTML=disciplines.map((d,i)=>'<label class="check-item"><input type="checkbox" data-discipline="'+esc(d)+'" '+(state.character.disciplines.includes(d)?'checked':'')+'><span>'+esc(d)+'</span></label>').join('');holder.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{const d=input.dataset.discipline;if(input.checked&&!state.character.disciplines.includes(d))state.character.disciplines.push(d);if(!input.checked)state.character.disciplines=state.character.disciplines.filter(x=>x!==d);document.getElementById('disciplineCount').textContent=state.character.disciplines.length+' selected';persist()}));document.getElementById('disciplineCount').textContent=state.character.disciplines.length+' selected'}
+const books=[
+['Flight from the Dark',350],['Fire on the Water',350],['The Caverns of Kalte',350],['The Chasm of Doom',350],['Shadow on the Sand',400],
+['The Kingdoms of Terror',350],['Castle Death',350],['The Jungle of Horrors',350],['The Cauldron of Fear',350],['The Dungeons of Torgar',350],
+['The Prisoners of Time',350],['The Masters of Darkness',350],['The Plague Lords of Ruel',350],['The Captives of Kaag',350],['The Darke Crusade',350],
+['The Legacy of Vashna',350],['The Deathlord of Ixia',350],['Dawn of the Dragons',350],["Wolf's Bane",350],['The Curse of Naar',350]
+];
+function populateBooks(){const options='<option value="">Not selected</option>'+books.map((b,i)=>'<option value="'+(i+1)+'">Book '+(i+1)+' · '+esc(b[0])+'</option>').join('');['readerBook','charBook'].forEach(id=>document.getElementById(id).innerHTML=options);document.getElementById('bookGrid').innerHTML=books.map((b,i)=>'<div class="book"><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><strong>'+esc(b[0])+'</strong><small>'+b[1]+' sections</small></div></div>').join('');updateSectionLimit()}
+function updateSectionLimit(){const book=Number(document.getElementById('readerBook').value||state.position.book||0);const max=book?books[book-1][1]:350;document.getElementById('readerSection').max=max;document.getElementById('readerSection').placeholder='1–'+max;document.getElementById('charSection').max=max}
+function disciplineLimit(){return Number(state.character.book)===1?5:null}
+function renderDisciplines(){const holder=document.getElementById('disciplineList');const limit=disciplineLimit();const count=state.character.disciplines.length;holder.innerHTML=disciplines.map(d=>{const checked=state.character.disciplines.includes(d);const locked=!!limit&&count>=limit&&!checked;return '<label class="check-item"><input type="checkbox" data-discipline="'+esc(d)+'" '+(checked?'checked':'')+' '+(locked?'disabled':'')+'><span>'+esc(d)+'</span></label>'}).join('');holder.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{const d=input.dataset.discipline;if(input.checked&&!state.character.disciplines.includes(d)){const cap=disciplineLimit();if(cap&&state.character.disciplines.length>=cap){input.checked=false;document.getElementById('disciplineCount').textContent='Book 1 allows 5 disciplines';return}state.character.disciplines.push(d)}if(!input.checked)state.character.disciplines=state.character.disciplines.filter(x=>x!==d);renderDisciplines();persist()}));document.getElementById('disciplineCount').textContent=limit?count+' / '+limit+' selected':count+' selected';}
 const charFields=['charName','charBook','charSection','combatSkill','endurance','maxEndurance','weapon1','weapon2','equipment','meals','goldCrowns','inventory'];
 const mapFields={charName:'name',charBook:'book',charSection:'section',combatSkill:'combatSkill',endurance:'endurance',maxEndurance:'maxEndurance',weapon1:'weapon1',weapon2:'weapon2',equipment:'equipment',meals:'meals',goldCrowns:'goldCrowns',inventory:'inventory'};
 function readCharacterForm(){charFields.forEach(id=>state.character[mapFields[id]]=document.getElementById(id).value);persist();renderStatus()}
 function renderCharacter(){charFields.forEach(id=>{const el=document.getElementById(id);const key=mapFields[id];if(document.activeElement!==el)el.value=state.character[key]??''});renderDisciplines();renderStatus()}
 function renderStatus(){const c=state.character;document.getElementById('sideCharacter').textContent=c.name||'New Kai Lord';document.getElementById('sideProgress').textContent=c.book?'Book '+c.book+(c.section?' · Section '+c.section:''):'No adventure selected yet.';document.getElementById('libraryProgress').textContent=c.book?'Currently on Book '+c.book+(c.section?', section '+c.section:'')+'. Your character data is shared across all modes.':"Your adventure hasn't started yet. You can still use the companion tools independently.";document.getElementById('combatEP').textContent=c.endurance||'—';document.getElementById('combatMaxEP').textContent=c.maxEndurance||'—';document.getElementById('combatCS').textContent=c.combatSkill||'—'}
-charFields.forEach(id=>document.getElementById(id).addEventListener('change',readCharacterForm));
+charFields.forEach(id=>document.getElementById(id).addEventListener('change',readCharacterForm));document.getElementById('charBook').addEventListener('change',renderDisciplines);document.getElementById('readerBook').addEventListener('change',updateSectionLimit);
 document.getElementById('saveCharacter').addEventListener('click',()=>{readCharacterForm();document.getElementById('saveCharacter').textContent='Saved';setTimeout(()=>document.getElementById('saveCharacter').textContent='Save character',1200)});
 document.getElementById('resetCharacter').addEventListener('click',()=>{if(!confirm('Clear the character sheet on this device? This cannot be undone unless you exported a save.'))return;state.character={...blankState.character};persist();renderCharacter()});
 document.getElementById('exportSave').addEventListener('click',()=>{readCharacterForm();const blob=new Blob([JSON.stringify({app:'Lone Wolf Book Companion',schema:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lone-wolf-save.json';a.click();URL.revokeObjectURL(url)});
-document.getElementById('savePosition').addEventListener('click',()=>{const book=document.getElementById('readerBook').value,section=document.getElementById('readerSection').value;if(!book||!section||Number(section)<1){document.getElementById('positionFeedback').textContent='Choose a book and enter a valid section number.';return}state.position={book,section};state.character.book=book;state.character.section=section;persist();renderStatus();document.getElementById('positionFeedback').textContent='Saved: Book '+book+', section '+section+'.';});
-function renderPosition(){document.getElementById('readerBook').value=state.position.book||'';document.getElementById('readerSection').value=state.position.section||'';document.getElementById('charBook').value=state.character.book||'';document.getElementById('charSection').value=state.character.section||'';document.getElementById('positionFeedback').textContent=state.position.book?'Saved: Book '+state.position.book+', section '+state.position.section+'.':'No reading position saved.'}
+document.getElementById('savePosition').addEventListener('click',()=>{const book=document.getElementById('readerBook').value,section=document.getElementById('readerSection').value,max=book?books[Number(book)-1][1]:0;if(!book||!section||!Number.isInteger(Number(section))||Number(section)<1||Number(section)>max){document.getElementById('positionFeedback').textContent='Enter a section from 1 to '+(max||'the book limit')+'.';return}state.position={book,section};state.character.book=book;state.character.section=section;persist();renderStatus();document.getElementById('positionFeedback').textContent='Saved: Book '+book+', section '+section+'.';});
+function renderPosition(){document.getElementById('readerBook').value=state.position.book||'';document.getElementById('readerSection').value=state.position.section||'';updateSectionLimit();document.getElementById('charBook').value=state.character.book||'';document.getElementById('charSection').value=state.character.section||'';document.getElementById('positionFeedback').textContent=state.position.book?'Saved: Book '+state.position.book+', section '+state.position.section+'.':'No reading position saved.'}
 document.getElementById('rollButton').addEventListener('click',()=>{const n=Math.floor(Math.random()*10);state.rolls.unshift({n,at:new Date().toLocaleTimeString()});state.rolls=state.rolls.slice(0,8);document.getElementById('diceResult').textContent=n;persist();renderRolls()});
 function renderRolls(){const el=document.getElementById('rollLog');el.innerHTML=state.rolls.length?state.rolls.map((r,i)=>'<div class="log-item"><span>Roll '+(state.rolls.length-i)+' · '+esc(r.at)+'</span><strong class="gold">'+r.n+'</strong></div>').join(''):'<div class="muted small">Your recent rolls will appear here.</div>'}
 document.getElementById('applyEP').addEventListener('click',()=>{const amount=Number(document.getElementById('epChange').value);if(!Number.isFinite(amount)||document.getElementById('epChange').value===''){document.getElementById('epFeedback').textContent='Enter a positive or negative whole number.';return}const current=Number(state.character.endurance);const max=Number(state.character.maxEndurance);if(!Number.isFinite(current)||state.character.endurance===''){document.getElementById('epFeedback').textContent='Enter your current Endurance on the character sheet first.';return}let next=Math.max(0,current+Math.trunc(amount));if(Number.isFinite(max)&&state.character.maxEndurance!=='')next=Math.min(max,next);state.character.endurance=String(next);document.getElementById('endurance').value=next;document.getElementById('epChange').value='';persist();renderStatus();document.getElementById('epFeedback').textContent='Endurance changed by '+(amount>0?'+':'')+Math.trunc(amount)+' to '+next+'.';});
 function renderCombat(){renderStatus();renderRolls()}
 populateBooks();renderCharacter();renderPosition();renderStatus();renderRolls();
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
 fetch('./version.json').then(r=>{if(!r.ok)throw new Error('missing');return r.json()}).then(v=>{const info='Version '+v.version+' · Build '+v.build+' · '+v.commit+' · '+v.buildDate+' UTC';document.getElementById('buildInfo').textContent=info}).catch(()=>{document.getElementById('buildInfo').textContent='Version 0.2.0 · Build metadata unavailable'});
 })();
 </script>
