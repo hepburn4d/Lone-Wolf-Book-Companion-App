@@ -28,9 +28,38 @@ const mag=['Weaponmastery','Animal Control','Curing','Invisibility','Huntmastery
 const grand=['Grand Weaponmastery','Animal Mastery','Deliverance','Assimilance','Grand Huntmastery','Grand Pathsmanship','Kai-surge','Kai-screen','Grand Nexus','Telegnosis','Magi-magic','Kai-alchemy'];
 const weapons=['Axe','Bow','Broadsword','Dagger','Mace','Quarterstaff','Spear','Sword','Warhammer','Short Sword'];
 const descriptions={
-'Camouflage':'Helps you conceal yourself and move unseen in suitable surroundings.','Hunting':'Helps you find food and survive in the wilderness.','Sixth Sense':'Warns you of danger and certain hidden or unusual influences.','Tracking':'Helps you follow tracks and interpret signs left by creatures or people.','Healing':'Allows recovery from injury and illness within the limits set by the rules.','Weaponskill':'Gives special proficiency with one chosen weapon type; record the specialisation.','Mindshield':'Protects your mind against hostile psychic influence.','Mindblast':'A psychic attack that can weaken or harm an opponent when permitted.','Animal Kinship':'Allows communication and rapport with animals.','Mind Over Matter':'Allows limited mental influence over physical objects or forces.',
-'Weaponmastery':'Advanced weapon training; the Magnakai rules define how mastered weapons affect combat.','Animal Control':'Extends influence over animals beyond basic Animal Kinship.','Curing':'Advanced healing ability, including treatment of certain conditions.','Invisibility':'Allows concealment from sight in situations covered by the rules.','Huntmastery':'Advanced wilderness and hunting expertise.','Pathsmanship':'Improves navigation and travel through difficult terrain.','Psi-surge':'A powerful psychic offensive ability.','Psi-screen':'Advanced mental defence against psychic attack.','Nexus':'Allows control or manipulation of certain energies and forces.','Divination':'Provides insight into events or information beyond ordinary senses.',
-'Grand Weaponmastery':'Grand Master level weapon expertise; retain mastered weapon choices separately.','Animal Mastery':'Grand Master level command and understanding of animals.','Deliverance':'A restorative Grand Master discipline.','Assimilance':'Allows the Kai Lord to absorb or adapt certain qualities as defined in the rules.','Grand Huntmastery':'The highest level of wilderness and hunting expertise.','Grand Pathsmanship':'Advanced mastery of routes, navigation and travel.','Kai-surge':'A powerful Grand Master psychic offensive ability.','Kai-screen':'A powerful Grand Master psychic defence.','Grand Nexus':'Advanced mastery of Nexus energies.','Telegnosis':'Allows remote perception or awareness.','Magi-magic':'A discipline concerned with magical forces and their use.','Kai-alchemy':'A discipline concerned with alchemical knowledge and applications.'
+'Camouflage':'Blend into natural surroundings; in settlements, adopt local appearance and mannerisms to avoid notice.',
+'Hunting':'Find food in the wild without using a Meal, except in wasteland or desert; also stalk prey quietly.',
+'Sixth Sense':'May warn of imminent danger and reveal the purpose or intent of an unfamiliar person or object.',
+'Tracking':'Choose routes through wilderness, locate people or objects, and interpret footprints and other tracks.',
+'Healing':'When below your original Endurance, recover 1 EP for each numbered section passed without combat; never exceed the original score.',
+'Weaponskill':'Choose one weapon specialisation. When carrying that weapon, add +2 to Combat Skill.',
+'Mindshield':'Prevents Endurance loss from attacks made with Mindblast.',
+'Mindblast':'Psychic attack usable alongside normal weapons; adds +2 to Combat Skill against susceptible opponents.',
+'Animal Kinship':'Communicate with some animals and sense the intentions of others.',
+'Mind Over Matter':'Move small objects through concentration.',
+'Weaponmastery':'Choose mastered weapon types. Add +3 Combat Skill when fighting with a mastered weapon; two weapons may still be carried.',
+'Animal Control':'Communicate with most animals, understand their intentions, and fight from a mount with advantage.',
+'Curing':'Recover 1 EP per non-combat section when below the original score; also treat disease, blindness, wounds and identify herbs or potions.',
+'Invisibility':'Conceal yourself even in exposed terrain by masking body heat and scent; imitate local dialect and mannerisms.',
+'Huntmastery':'Find food even in wasteland or desert; move with exceptional agility and ignore extra Combat Skill loss from surprise or ambush.',
+'Pathsmanship':'Read foreign languages and symbols, interpret tracks, detect many traps, and intuitively know north.',
+'Psi-surge':'Psychic attack adds +4 Combat Skill but costs 2 EP each round; cannot be used at 6 EP or less. Mindblast remains available for +2 without EP cost.',
+'Psi-screen':'Prevents Endurance loss from Mindforce attacks and strengthens defence against supernatural illusions and hypnosis.',
+'Nexus':'Withstand extreme heat and cold without Endurance loss, and move objects by mental concentration.',
+'Divination':'Sense danger, detect hidden or invisible enemies, discern intentions, communicate telepathically and sense psychic abilities.',
+'Grand Weaponmastery':'Choose mastered weapons. Add +5 Combat Skill when using one; the starting Grand Defender rank grants mastery of two weapons.',
+'Animal Mastery':'Control hostile non-sentient creatures to a degree, converse with birds and fish, and use them as guides.',
+'Deliverance':'Advanced healing: when Endurance falls to 8 or less in combat, restore 20 EP. Usable once every 20 days.',
+'Assimilance':'Alter physical appearance for several days and use advanced camouflage to become extremely difficult to detect.',
+'Grand Huntmastery':'See in total darkness and heighten the senses; you do not need to mark off a Meal when told to eat.',
+'Grand Pathsmanship':'Resist hostile plants and sense ambushes or threats of ambush in woods and dense forests.',
+'Kai-surge':'Psychic attack adds +8 Combat Skill and costs 1 EP per round; Mindblast adds +4 without EP cost. Cannot be used at 6 EP or less.',
+'Kai-screen':'Construct mental fortresses to protect yourself and others during psychic combat.',
+'Grand Nexus':'Withstand contact with harmful elements such as flames and acids for extended periods.',
+'Telegnosis':'Advanced spirit-walking, with longer duration and fewer harmful effects as rank increases.',
+'Magi-magic':'Battle-magic learned from the Vakeros tradition, with access to basic Old Kingdom spells.',
+'Kai-alchemy':'Left-handed magic learned from the Brotherhood of the Crystal Star, including elementary spells and later artefact crafting.'
 };
 const fresh=()=>({name:'',book:1,section:'',page:'',adventureNote:'',cs:'',ep:'',maxEp:'',kai:[],mag:[],grand:[],weaponSkill:'',weapon1:'',weapon2:'',specialItems:'',mastery:'',meals:'',crowns:'',backpack:'',notes:'',completed:[],rolls:[],history:[]});
 let profiles=loadProfiles(),active=localStorage.getItem('lw.activeProfile')||Object.keys(profiles)[0];if(!active||!profiles[active]){active='My character';profiles[active]=fresh()}let c=profiles[active];
