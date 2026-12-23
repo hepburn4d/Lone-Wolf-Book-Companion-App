@@ -1,20 +1,20 @@
-# Lone Wolf Book Companion
+# Lone Wolf Character Companion
 
-A personal, mobile-first digital companion for the Lone Wolf gamebook series.
-
-## Current build
-
-- Version: 0.1.0
-- Build: 1
-- Build date: 2026-12-21 13:06 UTC
-- Commit: recorded in the application footer after release
+A mobile-first character sheet and campaign companion for players using their own copies of the Lone Wolf gamebooks.
 
 ## Preview
-
 https://hepburn4d.github.io/Lone-Wolf-Book-Companion-App/
 
-## Current status
+## What it does
+- Records current book, numbered section and optional printed page.
+- Tracks character statistics, disciplines, weapons, inventory and notes.
+- Provides concise, app-authored rules summaries and choice guidance.
+- Includes a 0–9 Random Number Table and Endurance tracker.
+- Supports multiple local characters and JSON backup/restore.
 
-The first release is a simple responsive landing page. The library, reader and game tools are planned for later development.
+## What it does not do
+- It does not include a digital reader, book text, illustrations, scans or imported source archives.
+- It does not automate combat or unverified book-specific rules.
+- It does not replace the gamebooks; players should consult their own copy for full rules and narrative decisions.
 
-Book text and illustrations are source material, not permission for public redistribution. Check applicable Project Aon and rights-holder terms before publishing any copyrighted content to this public repository or GitHub Pages.
+Saves are stored in the current browser. Export a backup before clearing browser data or changing device.
