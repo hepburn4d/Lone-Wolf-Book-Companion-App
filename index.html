@@ -57,12 +57,24 @@
 .position-summary .position-main{position:relative;z-index:1}
 .position-summary:hover,.position-summary:focus,.position-summary:focus-visible{border-color:#8caa82;outline:2px solid var(--gold);outline-offset:2px;filter:brightness(1.06);box-shadow:inset 0 1px 2px #ffffff22,inset 0 -2px 3px #0005,0 3px 0 #34271b,0 5px 10px #0006}
 
+
+/* Bookshelf refinements: keep the nested shelf visible during tab navigation */
+.bookshelf-section{display:block}
+/* Shorter spines and tighter number/title spacing */
+#bookGrid .book{height:215px;justify-content:flex-start;gap:5px}
+#bookGrid .book strong{font-size:12px;line-height:1;min-height:15px;display:block}
+#bookGrid .spine-title{flex:0 1 auto;min-height:0;max-height:150px}
+#bookGrid .book small{margin-top:auto}
+#bookGrid .book.is-current strong{margin-top:0;font-size:15px}
+@media(max-width:760px){#bookGrid .book{height:205px}}
+@media(max-width:420px){#bookGrid .book{height:200px}}
+
 </style></head><body><div class="shell"><aside class="side"><div class="brand">✦ LONE WOLF<small>CHARACTER COMPANION</small></div><nav class="nav"><button class="active" data-page="adventure">⌂ &nbsp;Adventure</button><button data-page="character">♙ &nbsp;Character sheet</button><button data-page="combat">⚔ &nbsp;Combat & dice</button><button data-page="rules">✧ &nbsp;Rules reference</button><button data-page="saves">▣ &nbsp;Saves & backups</button></nav><div class="side-note"><b id="sideName">Your character</b><div id="sideProgress">No adventure selected</div><p>Saved on this device</p></div></aside><main class="main">
 <section id="page-adventure">
 <div class="card position-summary" id="positionCard" role="button" tabindex="0" aria-label="Edit current adventure position">
 <div class="position-main"><div><div class="eyebrow" id="positionSeries">Current adventure</div><h2 id="positionBook">Choose a book</h2><div class="muted" id="positionDetails">Tap to set your position</div><div class="small muted" id="positionNote"></div></div></div>
 </div>
-<section class="bookshelf-section" style="margin-top:15px"><h2>Series bookshelf</h2><div id="bookGrid" class="book-progress"></div></section>
+<div class="bookshelf-section" style="margin-top:15px"><h2>Series bookshelf</h2><div id="bookGrid" class="book-progress"></div></div>
 <div class="modal-backdrop hidden" id="positionModal" role="presentation">
 <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="positionModalTitle">
 <div class="modal-heading"><h2 id="positionModalTitle">Edit adventure position</h2><button class="btn ghost" type="button" id="closePosition" aria-label="Close">✕</button></div>
