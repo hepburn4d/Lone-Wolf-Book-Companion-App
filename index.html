@@ -45,11 +45,15 @@
 .kai-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .kai-toggle[hidden]{display:none}
 #kaiChoices .kai-collapsed{display:none}
-/* Current adventure: bound leather edge without a selection outline */
-.position-summary{border:1px solid #493e2d;border-left:9px solid #302719;border-top:3px solid #8b7650;border-bottom:8px solid #bda77e;border-radius:5px 9px 7px 5px;box-shadow:inset 2px 0 4px #0008,inset 0 -3px 0 #d5b56a,0 3px 0 #55422b,0 6px 12px #0005}
-.position-summary::before{content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,#0008,#ffffff18,#0003);pointer-events:none}
-.position-summary::after{bottom:-7px;left:9px;right:3px;height:5px}
-.position-summary:hover,.position-summary:focus,.position-summary:focus-visible{border-color:#493e2d;outline:none;box-shadow:inset 2px 0 4px #0008,inset 0 -3px 0 #d5b56a,0 3px 0 #55422b,0 6px 12px #0005}
+
+/* Current adventure: horizontal companion to the bookshelf spines */
+.position-summary{position:relative;isolation:isolate;overflow:hidden;padding:20px 22px 22px;border:1px solid #596a53;border-radius:5px;background:linear-gradient(180deg,#0006 0%,#ffffff12 8%,transparent 17%,transparent 80%,#0004 100%),var(--cover);box-shadow:inset 0 1px 2px #ffffff22,inset 0 -2px 3px #0005,0 3px 0 #34271b,0 5px 10px #0006}
+.position-summary::before,.position-summary::after{content:"";position:absolute;left:12px;right:12px;width:auto;height:3px;pointer-events:none;background:linear-gradient(90deg,transparent,#d9b96f88 12%,#d9b96f88 88%,transparent);border-top:1px solid #d9b96f66;border-bottom:1px solid #d9b96f44}
+.position-summary::before{top:8px;bottom:auto}
+.position-summary::after{top:auto;bottom:7px;transform:none}
+.position-summary .position-main{position:relative;z-index:1}
+.position-summary:hover,.position-summary:focus,.position-summary:focus-visible{border-color:#8caa82;outline:2px solid var(--gold);outline-offset:2px;filter:brightness(1.06);box-shadow:inset 0 1px 2px #ffffff22,inset 0 -2px 3px #0005,0 3px 0 #34271b,0 5px 10px #0006}
+
 </style></head><body><div class="shell"><aside class="side"><div class="brand">✦ LONE WOLF<small>CHARACTER COMPANION</small></div><nav class="nav"><button class="active" data-page="adventure">⌂ &nbsp;Adventure</button><button data-page="character">♙ &nbsp;Character sheet</button><button data-page="combat">⚔ &nbsp;Combat & dice</button><button data-page="rules">✧ &nbsp;Rules reference</button><button data-page="saves">▣ &nbsp;Saves & backups</button></nav><div class="side-note"><b id="sideName">Your character</b><div id="sideProgress">No adventure selected</div><p>Saved on this device</p></div></aside><main class="main">
 <section id="page-adventure">
 <div class="card position-summary" id="positionCard" role="button" tabindex="0" aria-label="Edit current adventure position">
