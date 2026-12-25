@@ -11,6 +11,9 @@
 @media(max-width:390px){.form,.form.three{grid-template-columns:1fr 1fr}.stats{gap:5px}.stat{padding:9px}.stat strong{font-size:23px}.card{padding:15px}}
 .ep-summary-btn{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:58px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 12px;border:1px solid #79673e;border-radius:10px;background:#202d24;color:var(--ink);text-align:left;cursor:pointer}.ep-summary-btn::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:var(--ep-fill,0%);height:100%;background:var(--ep-color,#45654b);opacity:.72;transition:width .25s ease,background-color .25s ease;pointer-events:none}.ep-summary-btn strong{font:26px Georgia,serif;color:var(--gold);line-height:1.15}.ep-summary-btn span{font-size:10px;color:var(--muted)}.ep-summary-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.ep-edit-block{min-width:0}.ep-edit-block .number-stepper input{font-size:22px;font-weight:650}.enemy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.combat-summary{display:flex;flex-direction:column;gap:6px;margin:14px 0}.lw-blue{color:#8cbfff}.enemy-red{color:#f19489}.combat-summary .stat-line{font-size:15px;font-weight:650}.combat-summary .ratio-line{color:var(--muted);font-size:13px}#combatResult{font-size:14px;line-height:1.5;color:var(--muted)}@media(max-width:420px){.enemy-fields{gap:8px}}
 
+/* Series bookshelf: remove outer card so the book spines use the available width */
+.bookshelf-section{min-width:0;padding:0;border:0;background:transparent}
+.bookshelf-section>h2{font:500 20px Georgia,serif;margin:0 0 12px}
 /* Series bookshelf */
 .position-summary{--cover:#246335;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#ffffff14,transparent 25%,#0003 90%),var(--cover);border:1px solid #b89b62;border-top:5px solid var(--cover);border-bottom:9px solid #bda77e;border-radius:5px 10px 8px 5px;box-shadow:inset 0 0 0 2px #0004,inset 0 -4px 0 #d5b56a,0 3px 0 #55422b,0 6px 12px #0005;padding:20px 22px 22px}
 .position-summary::after{content:"";position:absolute;bottom:-8px;left:3px;right:3px;height:6px;background:repeating-linear-gradient(0deg,#d9c79d 0 1px,#9e8c69 1px 2px);pointer-events:none}
@@ -59,7 +62,7 @@
 <div class="card position-summary" id="positionCard" role="button" tabindex="0" aria-label="Edit current adventure position">
 <div class="position-main"><div><div class="eyebrow" id="positionSeries">Current adventure</div><h2 id="positionBook">Choose a book</h2><div class="muted" id="positionDetails">Tap to set your position</div><div class="small muted" id="positionNote"></div></div></div>
 </div>
-<div class="card" style="margin-top:15px"><h2>Series bookshelf</h2><div id="bookGrid" class="book-progress"></div></div>
+<section class="bookshelf-section" style="margin-top:15px"><h2>Series bookshelf</h2><div id="bookGrid" class="book-progress"></div></section>
 <div class="modal-backdrop hidden" id="positionModal" role="presentation">
 <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="positionModalTitle">
 <div class="modal-heading"><h2 id="positionModalTitle">Edit adventure position</h2><button class="btn ghost" type="button" id="closePosition" aria-label="Close">✕</button></div>
