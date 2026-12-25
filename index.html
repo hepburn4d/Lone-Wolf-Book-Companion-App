@@ -16,14 +16,14 @@
 #bookGrid .book:nth-child(5n){--spine:#483a51}
 #bookGrid .book::before,#bookGrid .book::after{content:"";display:block;flex:0 0 3px;width:75%;border-top:1px solid #d9b96f88;border-bottom:1px solid #d9b96f55}
 #bookGrid .book strong{font:600 12px Georgia,serif;color:#ead39a;line-height:1}
-#bookGrid .spine-title{writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(11px,1.2vw,15px)/1.15 Georgia,serif;white-space:nowrap;flex:1;display:flex;align-items:center;justify-content:center;letter-spacing:.025em}
+#bookGrid .spine-title{writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(11px,1.2vw,15px)/1.15 Georgia,serif;white-space:nowrap;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;letter-spacing:0}
 #bookGrid .book small{font:700 11px/1 system-ui;color:#e6d29a;min-height:11px}
 #bookGrid .book.is-current{border:2px solid var(--gold);box-shadow:0 0 0 1px #d9b96f77,0 0 10px #d9b96f55,inset 0 0 10px #d9b96f33}
-#bookGrid .book.is-completed{border-color:#8caa82}
+#bookGrid .book.is-completed:not(.is-current){border-color:#8caa82}
 #bookGrid .book:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(hover:hover){#bookGrid .book:hover{transform:translateY(-3px)}}
 @media(max-width:760px){#bookGrid.book-progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 5px;padding:10px 6px 7px}#bookGrid .spine-title{font-size:13px}}
-@media(max-width:420px){#bookGrid .book{height:185px}#bookGrid .spine-title{font-size:12px}}
+@media(max-width:420px){#bookGrid .book{height:215px}#bookGrid .spine-title{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#bookGrid .book{transition:none}}
 </style></head><body><div class="shell"><aside class="side"><div class="brand">✦ LONE WOLF<small>CHARACTER COMPANION</small></div><nav class="nav"><button class="active" data-page="adventure">⌂ &nbsp;Adventure</button><button data-page="character">♙ &nbsp;Character sheet</button><button data-page="combat">⚔ &nbsp;Combat & dice</button><button data-page="rules">✧ &nbsp;Rules reference</button><button data-page="saves">▣ &nbsp;Saves & backups</button></nav><div class="side-note"><b id="sideName">Your character</b><div id="sideProgress">No adventure selected</div><p>Saved on this device</p></div></aside><main class="main">
 <section id="page-adventure">
